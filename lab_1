@@ -1,0 +1,31 @@
+# Уровень 1: Парсинг CSV
+Ivan_parse_csv = lambda data: (
+    lambda lines: (
+        lambda headers: list(
+            map(
+                lambda line: dict(
+                    zip(headers, map(str.strip, line.split(",")))
+                ),
+                lines[1:],
+            )
+        )
+    )(list(map(str.strip, lines[0].split(","))))
+    if lines
+    else []
+)(list(filter(bool, map(str.strip, data.split("\n")))))
+
+# Уровень 2: Вычисление общей выручки
+Ivan_compute_revenue = lambda rows: sum(
+    map(
+        lambda row: float(row.get("quantity", 0)) * float(row.get("price", 0)),
+        rows,
+    ),
+    0.0,
+)
+
+# Уровень 3: Поиск строки с максимальной выручкой
+Ivan_top_item = lambda rows: max(
+    rows,
+    key=lambda row: float(row.get("quantity", 0)) * float(row.get("price", 0)),
+    default=None,
+)
