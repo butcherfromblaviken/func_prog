@@ -1,0 +1,18 @@
+import re
+from collections import Counter
+from typing import Optional
+
+
+# Уровень 1: Разбиение текста на слова (\w+ отлично справляется с Unicode и цифрами)
+def split_words(text: str) -> list[str]:
+return re.findall(r"\w+", text.lower())
+
+
+# Уровень 2: Подсчет частоты слов (эффективно за O(N) через Counter, без мутаций)
+def count_word_frequencies(words: list[str]) -> dict[str, int]:
+return dict(Counter(words))
+
+
+# Уровень 3: Нахождение самого частого слова (с использованием default=None)
+def top_word(freq: dict[str, int]) -> Optional[str]:
+return max(freq, key=freq.get, default=None)
