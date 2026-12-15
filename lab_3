@@ -22,7 +22,7 @@ class Success[T]:
 
 @dataclass(frozen=True)
 class Failure[E]:
-    error: E
+    error: E 
 
 
 type Result[T, E] = Success[T] | Failure[E]
