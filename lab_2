@@ -10,7 +10,7 @@ def split_words(text: str) -> list[str]:
 def count_word_frequencies(words: list[str]) -> dict[str, int]:
     """Подсчитывает вхождения слов, не изменяя исходный список."""
     return dict(map(lambda word: (word, words.count(word)), dict.fromkeys(words)))
-
+ 
 
 def top_word(freq: dict[str, int]) -> Optional[str]:
     """Возвращает наиболее частое слово или None для пустого словаря."""
